@@ -2,6 +2,7 @@ import numpy as np
 import matplotlib.pyplot as plt
 
 from cellularAutomata.langton.langtonLoopConfig import *
+# TODO: Add generation number
 
 class LangtonLoop:
     def __init__(self, grid_size=200):
@@ -23,6 +24,10 @@ class LangtonLoop:
                 self.grid[start_x + i, start_y + j] = pattern[i, j]
 
     def _new_value(self, i, j, grid)-> int:
+        """
+            Determine which rule to apply based on the neighborhood.
+            Since the rules are rotation invariant, we check all 4 rotations.
+        """
         directions = 4
         neighbors = self._get_neighborhood(i, j, grid)[1:]
         center = grid[i, j]
@@ -52,7 +57,6 @@ class LangtonLoop:
 if __name__ == "__main__":
     langton_loop = LangtonLoop(grid_size=70)
     steps = 151
-    # show step by step
     for step in range(steps):
         langton_loop.step()
         plt.imshow(langton_loop.grid, cmap='viridis', interpolation='nearest')
